@@ -967,7 +967,7 @@ int main(int argc, char** argv)
 
         goto cleanup_final;
     }
-    close(pid_file_fd);
+
 
     y_init_logs("simd", ylog_mode, ylog_level, "/tmp/simd.log", "Initializing logs");
     y_log_message(Y_LOG_LEVEL_INFO, "Started. Found home directory and interpreted parameters.\n");
@@ -1013,6 +1013,7 @@ int main(int argc, char** argv)
 
     if(simds.daemon == true)
     {
+        y_log_message(Y_LOG_LEVEL_DEBUG, "Forking daemon");
         pid_t pid;
 
         /* Fork off the parent process */
@@ -1052,6 +1053,10 @@ int main(int argc, char** argv)
         /* Success: Let the parent terminate */
         if (pid > 0)
         {
+            char pidbuf[32];
+            int len = snprintf(pidbuf, sizeof(pidbuf), "%ld\n", (long)pid);
+            ssize_t ret = write(pid_file_fd, pidbuf, len);
+            close(pid_file_fd);
             exit(EXIT_SUCCESS);
         }
 
@@ -1068,6 +1073,8 @@ int main(int argc, char** argv)
         {
             close (x);
         }
+
+        y_log_message(Y_LOG_LEVEL_DEBUG, "Started daemon mode");
     }
     else
     {
@@ -1083,6 +1090,10 @@ int main(int argc, char** argv)
             char ch;
             struct pollfd mypoll = { STDIN_FILENO, POLLIN|POLLPRI };
         }
+        char pidbuf[32];
+        int len = snprintf(pidbuf, sizeof(pidbuf), "%ld\n", (long)getpid());
+        ssize_t ret = write(pid_file_fd, pidbuf, len);
+        close(pid_file_fd);
     }
 
     simapi_set_log_info(simapilib_loginfo);
