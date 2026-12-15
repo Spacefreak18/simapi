@@ -4,7 +4,8 @@ Documentation=https://github.com/Spacefreak18/simapi
 After=default.target
 
 [Service]
-Type=simple
+Type=forking
+PIDFile=/tmp/simd.pid
 Environment="LD_LIBRARY_PATH=%h/.local/lib"
 ExecStart=%h/.local/bin/simd
 Restart=on-failure
