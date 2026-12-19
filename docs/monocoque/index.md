@@ -1,6 +1,6 @@
 # Monocoque
 
-## [Getting Started - Initial Setup](/simapi/monocoque/monocoque_setup)
+## [Getting Started - Quick Start](/simapi/monocoque/quick_start)
 
 ## [Shakers (sound)](/simapi/monocoque/shakers)
 
