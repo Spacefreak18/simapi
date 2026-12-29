@@ -1,9 +1,11 @@
 # Serial
 
-## Arduino Custom LEDs
+## Arduino Built-In SimWind
 
-## Arduino SimWind
+## Arduino Built-In SimRPM
+
+## [Universal Custom SimLEDs](/simapi/monocoque/serial/serial_universal)
+(this is probably what you want)
 
 ## [Custom Serial](/simapi/monocoque/serial/serial_custom)
 
-## [Universal SimLEDs](simapi/monocoque/serial/serial_universal)
