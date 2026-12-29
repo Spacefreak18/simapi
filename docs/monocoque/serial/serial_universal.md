@@ -49,7 +49,7 @@ Before creating your own custom lua, I recommend using one of the community cont
 
 One you have the device pointing to the target lua in your configuration ( scroll down to the configuration section ), you can then test the behavior using the default built in monocoque test sequence with ```monocoque test```.
 
-In the future I will have a link to another readme of all the data and functions that are available in the lua files.
+In the future I will have a link to another readme of all the data and functions that are available in the lua files. It is constantly growing, and also easy to add to so pull requests are welcome.
 
 ## Configuration
 Add this to your monocoque.config swapping the config for your lua file and the devpath with your target device.
@@ -60,10 +60,11 @@ configs = (
                 sim = "default";         
                 car = "default";         
                 devices = (         
-            {   device       = "Serial";
-                type         = "Simleds";
-                config       = "~/git/monocoque/conf/rpms_and_radar.lua"
-                baud         = 115200;
-                devpath      = "/dev/ttyACM0";
-            }
+                    {   device       = "Serial";
+                        type         = "Simleds";
+                        config       = "~/git/monocoque/conf/rpms_and_radar.lua"
+                        baud         = 115200;
+                        devpath      = "/dev/ttyACM0";
+                    } );
+            } );
 ```
